@@ -36,6 +36,23 @@ body {
   color: #e6edf5;
   user-select: none;
   -webkit-user-select: none;
+  /* No horizontal scroll or sideways rubber-band on mobile */
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Disable double-tap zoom on interactive controls. Kept on leaf elements only:
+   touch-action on body or scroll containers breaks iOS Safari scrolling. */
+a,
+button,
+input,
+textarea,
+select,
+label,
+[role=button] {
   touch-action: manipulation;
 }
 
@@ -51,7 +68,7 @@ body {
    ============================================================ */
 .cockpit-chassis {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   max-width: none;
