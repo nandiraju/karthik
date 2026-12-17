@@ -24,6 +24,10 @@
         <span class="brand-sub">MK-IV INTERCEPTOR</span>
       </div>
       <div class="gauges-row">
+        <div class="lcd-module fps-lcd">
+          <span class="lcd-label">FPS</span>
+          <span class="lcd-value" id="fpsValue">000</span>
+        </div>
         <div class="lcd-module wave-lcd">
           <span class="lcd-label">WAVE</span>
           <span class="lcd-value" id="waveValue">01</span>
@@ -60,131 +64,8 @@
     <!-- Recessed Cockpit Sky Display -->
     <section class="viewport-bezel">
       <div class="sky-screen" id="skyScreen">
-        <div class="radar-grid" aria-hidden="true"></div>
-        <div class="clouds-layer" id="cloudsLayer" aria-hidden="true"></div>
-        <div class="ground-ridge" aria-hidden="true"></div>
-
-        <!-- Live Entities -->
-        <div class="game-layer" id="gameLayer">
-          <div class="player-jet" id="playerJet" aria-label="Player Tank">
-            <!-- Side-profile anti-air tank. viewBox units map 1:1 to CSS px (120 x 70).
-                 Turret pivot is at (60, 24); track contact line is y = 66. -->
-            <svg viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
-              <defs>
-                <linearGradient id="tankHull" x1="0" y1="30" x2="0" y2="52" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#8c9a70"/>
-                  <stop offset="45%" stop-color="#5f6d48"/>
-                  <stop offset="100%" stop-color="#36402a"/>
-                </linearGradient>
-                <linearGradient id="tankTurret" x1="0" y1="12" x2="0" y2="35" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#a3b183"/>
-                  <stop offset="50%" stop-color="#6d7b52"/>
-                  <stop offset="100%" stop-color="#3e4830"/>
-                </linearGradient>
-                <linearGradient id="barrelMetal" x1="56" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#3b4334"/>
-                  <stop offset="45%" stop-color="#a9b79a"/>
-                  <stop offset="100%" stop-color="#2b3226"/>
-                </linearGradient>
-                <radialGradient id="wheelHub" cx="0.4" cy="0.35" r="0.7">
-                  <stop offset="0%" stop-color="#7d8775"/>
-                  <stop offset="60%" stop-color="#454d3f"/>
-                  <stop offset="100%" stop-color="#22271f"/>
-                </radialGradient>
-              </defs>
-
-              <!-- Barrel assembly: drawn first so the turret covers its breech.
-                   Rotates about the trunnion (60, 24); 0 deg = straight up. -->
-              <g id="tankTurretGroup">
-                <line x1="60" y1="-170" x2="60" y2="-28" stroke="rgba(57, 229, 140, 0.28)" stroke-width="1.2" stroke-dasharray="4 5"/>
-                <g id="tankBarrel">
-                  <rect x="57.4" y="-20" width="5.2" height="44" rx="1.2" fill="url(#barrelMetal)" stroke="#1b2016" stroke-width="1.1"/>
-                  <rect x="56.2" y="-2" width="7.6" height="8" rx="2.4" fill="#525d45" stroke="#1b2016" stroke-width="1"/>
-                  <rect x="55.6" y="-26" width="8.8" height="7" rx="1.2" fill="#3f4936" stroke="#161a12" stroke-width="1"/>
-                  <line x1="55.6" y1="-22.5" x2="64.4" y2="-22.5" stroke="#161a12" stroke-width="1"/>
-                </g>
-              </g>
-
-              <!-- Turret -->
-              <path d="M36 35 L40 22 C44 15 52 12.5 60 12.5 C68 12.5 76 15 80 22 L84 35 Z"
-                    fill="url(#tankTurret)" stroke="#1d2417" stroke-width="1.4" stroke-linejoin="round"/>
-              <path d="M42 22 C47 16.5 53 15 60 15 C67 15 73 16.5 78 22" stroke="rgba(255,255,255,0.18)" stroke-width="1.4"/>
-              <rect x="66" y="9.5" width="9" height="4" rx="1.6" fill="#4d583d" stroke="#1d2417" stroke-width="1"/>
-              <line x1="44" y1="15" x2="38" y2="-6" stroke="#1d2417" stroke-width="0.9"/>
-              <circle cx="38" cy="-6" r="0.9" fill="#1d2417"/>
-              <!-- Gun mantlet over the trunnion -->
-              <circle cx="60" cy="24" r="6.4" fill="#56623f" stroke="#1d2417" stroke-width="1.3"/>
-              <circle cx="58.6" cy="22.6" r="2" fill="rgba(255,255,255,0.2)"/>
-
-              <!-- Upper hull with sloped glacis plates -->
-              <path d="M8 46 L18 34 L102 34 L112 46 Z" fill="url(#tankHull)" stroke="#1d2417" stroke-width="1.4" stroke-linejoin="round"/>
-              <path d="M19 36 L101 36" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
-              <!-- Exhaust stack (rear, left side) -->
-              <rect x="14" y="29" width="5" height="7" rx="1" fill="#2b2f28" stroke="#151813" stroke-width="0.9"/>
-              <!-- Headlight / tow hooks -->
-              <circle cx="106" cy="41" r="1.6" fill="#ffe89c" stroke="#222a1b" stroke-width="0.7"/>
-              <circle cx="14" cy="41" r="1.6" fill="#d9472f" stroke="#222a1b" stroke-width="0.7"/>
-
-              <!-- Track run: outer belt with link pattern -->
-              <path d="M14 46 L106 46 C112 46 116 50 116 56 C116 62 112 66 106 66 L14 66 C8 66 4 62 4 56 C4 50 8 46 14 46 Z"
-                    fill="#1a1d1a" stroke="#0d0f0d" stroke-width="1.2"/>
-              <path id="tankTrackLinks" d="M14 46.8 L106 46.8 C111.6 46.8 115.2 50.6 115.2 56 C115.2 61.4 111.6 65.2 106 65.2 L14 65.2 C8.4 65.2 4.8 61.4 4.8 56 C4.8 50.6 8.4 46.8 14 46.8 Z"
-                    stroke="#4a5148" stroke-width="1.6" stroke-dasharray="2 2.6"/>
-
-              <!-- Drive sprocket, road wheels, idler -->
-              <g id="tankWheels">
-                <g class="tank-wheel" data-cx="12" data-cy="56">
-                  <circle cx="12" cy="56" r="6.2" fill="url(#wheelHub)" stroke="#0f120e" stroke-width="1"/>
-                  <path d="M12 50.5 L12 61.5 M6.5 56 L17.5 56 M8.1 52.1 L15.9 59.9 M15.9 52.1 L8.1 59.9" stroke="#20261c" stroke-width="1"/>
-                  <circle cx="12" cy="56" r="1.6" fill="#8e9882"/>
-                </g>
-                <g class="tank-wheel" data-cx="27" data-cy="58">
-                  <circle cx="27" cy="58" r="7" fill="url(#wheelHub)" stroke="#0f120e" stroke-width="1"/>
-                  <path d="M27 52 L27 64 M21 58 L33 58" stroke="#20261c" stroke-width="1.1"/>
-                  <circle cx="27" cy="58" r="1.8" fill="#8e9882"/>
-                </g>
-                <g class="tank-wheel" data-cx="43" data-cy="58">
-                  <circle cx="43" cy="58" r="7" fill="url(#wheelHub)" stroke="#0f120e" stroke-width="1"/>
-                  <path d="M43 52 L43 64 M37 58 L49 58" stroke="#20261c" stroke-width="1.1"/>
-                  <circle cx="43" cy="58" r="1.8" fill="#8e9882"/>
-                </g>
-                <g class="tank-wheel" data-cx="60" data-cy="58">
-                  <circle cx="60" cy="58" r="7" fill="url(#wheelHub)" stroke="#0f120e" stroke-width="1"/>
-                  <path d="M60 52 L60 64 M54 58 L66 58" stroke="#20261c" stroke-width="1.1"/>
-                  <circle cx="60" cy="58" r="1.8" fill="#8e9882"/>
-                </g>
-                <g class="tank-wheel" data-cx="77" data-cy="58">
-                  <circle cx="77" cy="58" r="7" fill="url(#wheelHub)" stroke="#0f120e" stroke-width="1"/>
-                  <path d="M77 52 L77 64 M71 58 L83 58" stroke="#20261c" stroke-width="1.1"/>
-                  <circle cx="77" cy="58" r="1.8" fill="#8e9882"/>
-                </g>
-                <g class="tank-wheel" data-cx="93" data-cy="58">
-                  <circle cx="93" cy="58" r="7" fill="url(#wheelHub)" stroke="#0f120e" stroke-width="1"/>
-                  <path d="M93 52 L93 64 M87 58 L99 58" stroke="#20261c" stroke-width="1.1"/>
-                  <circle cx="93" cy="58" r="1.8" fill="#8e9882"/>
-                </g>
-                <g class="tank-wheel" data-cx="108" data-cy="56">
-                  <circle cx="108" cy="56" r="6.2" fill="url(#wheelHub)" stroke="#0f120e" stroke-width="1"/>
-                  <path d="M108 50.5 L108 61.5 M102.5 56 L113.5 56 M104.1 52.1 L111.9 59.9 M111.9 52.1 L104.1 59.9" stroke="#20261c" stroke-width="1"/>
-                  <circle cx="108" cy="56" r="1.6" fill="#8e9882"/>
-                </g>
-              </g>
-
-              <!-- Side skirt armour over the upper run of the track -->
-              <path d="M10 44 L110 44 L108 51 L12 51 Z" fill="#4c5838" stroke="#1d2417" stroke-width="1.2" stroke-linejoin="round"/>
-              <g fill="#b9c4a2" opacity="0.55">
-                <circle cx="20" cy="47.5" r="0.9"/><circle cx="40" cy="47.5" r="0.9"/>
-                <circle cx="60" cy="47.5" r="0.9"/><circle cx="80" cy="47.5" r="0.9"/>
-                <circle cx="100" cy="47.5" r="0.9"/>
-              </g>
-              <path d="M54 49 L60 46 L66 49" stroke="#e6392e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Explosions, Sparks, Score Popups -->
-        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
-        <div class="aim-reticle" id="aimReticle" aria-hidden="true"></div>
+        <!-- Single GPU-composited canvas: sky, clouds, tank, aircraft, projectiles and FX -->
+        <canvas class="game-canvas" id="gameCanvas" aria-label="Battlefield"></canvas>
         <div class="wave-banner" id="waveBanner">WAVE 01</div>
         <div class="damage-flash" id="damageFlash" aria-hidden="true"></div>
         <div class="glass-glare" aria-hidden="true"></div>

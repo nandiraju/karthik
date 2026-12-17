@@ -201,6 +201,11 @@ body {
   letter-spacing: 0.06em;
 }
 
+.lcd-module.fps-lcd .lcd-value {
+  color: var(--amber);
+  text-shadow: 0 0 8px var(--amber-glow);
+}
+
 .lcd-module.wave-lcd {
   min-width: 48px;
   align-items: center;
@@ -340,63 +345,15 @@ body {
   touch-action: none;
 }
 
-/* Subtle tactical horizon grid */
-.radar-grid {
+/* Single game canvas: own compositor layer, no blending with the page */
+.game-canvas {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(116, 208, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(116, 208, 255, 0.055) 1px, transparent 1px);
-  background-size: 36px 36px;
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  display: block;
   z-index: 1;
-}
-
-/* Cloud layer */
-.clouds-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  overflow: hidden;
-}
-
-.cloud {
-  position: absolute;
-  border-radius: 999px;
-  background: radial-gradient(ellipse at 50% 45%, rgba(210, 236, 255, 0.17) 0%, rgba(160, 205, 240, 0.05) 60%, transparent 75%);
-  filter: blur(2px);
-}
-
-/* Armored Ground Ridge where the Center Tank is stationed */
-.ground-ridge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 54px;
-  z-index: 3;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(44, 58, 42, 0.92) 0%, rgba(24, 33, 24, 0.98) 55%, #121812 100%);
-  border-top: 2px solid rgba(130, 158, 114, 0.35);
-  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.45);
-}
-
-/* Dynamic game entities layer */
-.game-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  overflow: hidden;
-}
-
-.fx-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  pointer-events: none;
-  overflow: hidden;
+  transform: translateZ(0);
 }
 
 /* Curved CRT Glass Reflection + Scanlines */
@@ -432,256 +389,6 @@ body {
   z-index: 8;
   opacity: 0;
   background: radial-gradient(circle at center, transparent 42%, rgba(255, 50, 45, 0.65) 100%);
-}
-
-/* ============================================================
-   PLAYER JET, ENEMIES, BULLETS & FX
-   ============================================================ */
-.player-jet {
-  position: absolute;
-  width: 120px;
-  height: 70px;
-  left: 0;
-  top: 0;
-  will-change: transform;
-  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55));
-  z-index: 5;
-}
-
-.player-jet svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
-
-.enemy-jet {
-  position: absolute;
-  left: 0;
-  top: 0;
-  will-change: transform;
-  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.45));
-  z-index: 4;
-}
-
-.enemy-jet svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.enemy-jet.hit-flash {
-  filter: brightness(2.4) drop-shadow(0 0 8px rgba(255, 220, 140, 0.9));
-}
-
-.bullet {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 5px;
-  height: 18px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fffbe0 0%, #ffbe3b 45%, #ff5a1f 100%);
-  box-shadow: 0 0 10px rgba(255, 180, 50, 0.95), 0 0 2px #fff;
-  will-change: transform;
-  z-index: 4;
-}
-
-.bullet.twin {
-  background: linear-gradient(180deg, #eaffff 0%, #4df3ff 45%, #0095ff 100%);
-  box-shadow: 0 0 11px rgba(77, 243, 255, 0.95), 0 0 2px #fff;
-}
-
-/* Free-fall bomb: long axis follows the velocity vector, nose at the bottom */
-.enemy-bullet {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 7px;
-  height: 15px;
-  border-radius: 45% 45% 50% 50% / 30% 30% 70% 70%;
-  background: linear-gradient(90deg, #2a2f35 0%, #6b747e 45%, #23272c 100%);
-  box-shadow: 0 0 6px rgba(255, 69, 58, 0.55);
-  will-change: transform;
-  z-index: 4;
-}
-
-.enemy-bullet::before {
-  content: '';
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: -3px;
-  height: 5px;
-  border-radius: 1px;
-  background: #3a4048;
-  clip-path: polygon(0 0, 100% 0, 75% 100%, 25% 100%);
-}
-
-.enemy-bullet::after {
-  content: '';
-  position: absolute;
-  left: 1px;
-  right: 1px;
-  bottom: 4px;
-  height: 1.5px;
-  background: #ff453a;
-}
-
-.powerup-pod {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  color: #062129;
-  background: radial-gradient(circle at 32% 30%, #eaffff 0%, #4df3ff 55%, #0082c9 100%);
-  border: 1.5px solid #ffffff;
-  box-shadow: 0 0 14px rgba(77, 243, 255, 0.9), inset 0 -2px 4px rgba(0, 0, 0, 0.35);
-  will-change: transform;
-  z-index: 4;
-}
-
-/* FX Elements */
-.explosion-ring {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  border: 3px solid #ffd56b;
-  box-shadow: 0 0 14px rgba(255, 140, 40, 0.95), inset 0 0 10px rgba(255, 220, 120, 0.8);
-  transform: translate(-50%, -50%);
-}
-
-.explosion-core {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #ffcf56 42%, #ff5126 78%, transparent 100%);
-  transform: translate(-50%, -50%);
-}
-
-.spark {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ffd36e;
-  box-shadow: 0 0 6px #ff7b29;
-  transform: translate(-50%, -50%);
-}
-
-.muzzle-flash {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, #ffd56b 55%, transparent 100%);
-  transform: translate(-50%, -50%);
-}
-
-.smoke {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 38%, rgba(150, 156, 164, 0.85) 0%, rgba(90, 96, 104, 0.55) 55%, transparent 72%);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.smoke.dark {
-  background: radial-gradient(circle at 40% 38%, rgba(60, 60, 62, 0.95) 0%, rgba(30, 30, 32, 0.65) 55%, transparent 72%);
-}
-
-.smoke.fire {
-  background: radial-gradient(circle, rgba(255, 236, 160, 0.95) 0%, rgba(255, 128, 40, 0.8) 45%, transparent 72%);
-}
-
-.smoke.dust {
-  background: radial-gradient(circle at 40% 38%, rgba(150, 132, 98, 0.8) 0%, rgba(98, 84, 60, 0.5) 55%, transparent 72%);
-}
-
-.debris {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 4px;
-  height: 3px;
-  margin: -1.5px 0 0 -2px;
-  border-radius: 1px;
-  background: #4b4f45;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.debris.dirt {
-  background: #5a4a33;
-  border-radius: 50%;
-}
-
-.scorch {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 46px;
-  height: 9px;
-  margin: -4.5px 0 0 -23px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(10, 8, 6, 0.85) 0%, rgba(20, 16, 10, 0.5) 55%, transparent 75%);
-  pointer-events: none;
-}
-
-/* Propeller blur disc and jet afterburner flicker on enemy aircraft */
-.prop-disc {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: prop-spin 0.09s linear infinite;
-}
-
-@keyframes prop-spin {
-  0% { transform: scaleY(1); opacity: 0.55; }
-  50% { transform: scaleY(0.35); opacity: 0.25; }
-  100% { transform: scaleY(1); opacity: 0.55; }
-}
-
-.jet-flame {
-  transform-box: fill-box;
-  transform-origin: right center;
-  animation: jet-flicker 0.07s ease-in-out infinite alternate;
-}
-
-@keyframes jet-flicker {
-  from { transform: scaleX(0.75); opacity: 0.7; }
-  to { transform: scaleX(1.15); opacity: 1; }
-}
-
-.enemy-jet.dead .jet-flame,
-.enemy-jet.dead .prop-disc {
-  animation: none;
-  opacity: 0;
-}
-
-.score-pop {
-  position: absolute;
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffe27a;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 8px rgba(255, 196, 56, 0.7);
-  transform: translate(-50%, -50%);
-  white-space: nowrap;
 }
 
 .wave-banner {
@@ -1023,6 +730,10 @@ body {
     font-size: 14px;
   }
 
+  .lcd-module.fps-lcd {
+    min-width: 42px;
+  }
+
   .status-strip {
     padding: 0 8px 6px;
   }
@@ -1083,31 +794,4 @@ body {
 .fire-btn {
   touch-action: none;
   -webkit-touch-callout: none;
-}
-
-.tap-ring {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border-radius: 50%;
-  border: 2px solid rgba(57, 229, 140, 0.85);
-  box-shadow: 0 0 10px rgba(57, 229, 140, 0.6);
-  pointer-events: none;
-}
-
-.aim-reticle {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 26px;
-  height: 26px;
-  margin: -13px 0 0 -13px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(57, 229, 140, 0.9);
-  pointer-events: none;
-  opacity: 0;
-  z-index: 6;
 }
