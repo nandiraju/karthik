@@ -1,112 +1,132 @@
 <!DOCTYPE html>
-<html  >
+<html lang="en">
 <head>
-  <!-- Site made with Mobirise Website Builder v5.9.18, https://mobirise.com -->
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="generator" content="Mobirise v5.9.18, mobirise.com">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-  <link rel="shortcut icon" href="assets/images/banner-home-128x87.png" type="image/x-icon">
-  <meta name="description" content="">
-  
-  
-  <title>[ Karthik Nandiraju ]</title>
-  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap-grid.min.css">
-  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap-reboot.min.css">
-  <link rel="stylesheet" href="assets/socicon/css/styles.css">
-  <link rel="stylesheet" href="assets/theme/css/style.css">
-  <link rel="preload" href="https://fonts.googleapis.com/css?family=Finlandica:400,500,600,700,400i,500i,600i,700i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Finlandica:400,500,600,700,400i,500i,600i,700i&display=swap"></noscript>
-  <link rel="preload" as="style" href="assets/mobirise/css/mbr-additional.css?v=JRDHrL"><link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=JRDHrL" type="text/css">
-
-  
-  
-  
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>SKY STRIKER MK-IV — Jet Fighter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  
-  <section data-bs-version="5.1" class="header1 expertm5 cid-uxgkJzEfZy" id="aheader1-1">
+  <main class="cockpit-chassis" id="chassis" aria-label="Sky Striker Jet Fighter Console">
+    <!-- Skeuomorphic Corner Screws -->
+    <span class="screw screw-tl" aria-hidden="true"></span>
+    <span class="screw screw-tr" aria-hidden="true"></span>
+    <span class="screw screw-bl" aria-hidden="true"></span>
+    <span class="screw screw-br" aria-hidden="true"></span>
 
-    
-
-    
-    
-
-    <div class="container">
-        <div class="row justify-content-center align-items-stretch">
-            <div class="col-12 col-lg-7 col-text">
-                <div class="text-wrapper">
-                    <h1 class="mbr-section-title mbr-fonts-style display-7">
-                        WELCOME TO MY WORLD
-                    </h1>
-                    <h1 class="mbr-section-subtitle mbr-fonts-style mb-3 display-2">
-                        <strong>Hi, I’m <a href="#" class="text-primary">Karthik</a></strong></h1>
-                    <p class="mbr-text mbr-fonts-style display-7">
-                        Hi, I’m Karthik, living in Silicon Valley, and I’m passionate about helping people in need. Having lived in both the U.S. and India, I’ve gained a deep understanding of the challenges faced by kids without proper family or financial support. It’s close to my heart to use my experiences to make a difference in their lives, offering them hope and opportunities to thrive. Helping others inspires me, and I believe even small efforts can create a big impact.</p>
-                    
-                    <div class="social-container">
-                        <p class="social-title mbr-fonts-style display-7">
-                            Connect with me</p>
-                        <div class="social-list justify-content-start">
-                            <div class="soc-item">
-                                <a href="index.html#aheader1-1"><span class="mbr-iconfont mbr-iconfont-social socicon-twitter socicon"></span></a>
-                            </div>
-                            <div class="soc-item">
-                                <a href="index.html#aheader1-1"><span class="mbr-iconfont mbr-iconfont-social socicon-facebook socicon"></span></a>
-                            </div>
-                            <div class="soc-item">
-                                <a href="index.html#aheader1-1"><span class="mbr-iconfont mbr-iconfont-social socicon-instagram socicon"></span></a>
-                            </div>
-                            
-                            
-                            
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 col-lg-5 col-img">
-                <div class="image-wrapper">
-                    <div class="img-bg"></div>
-                    <img src="assets/images/snapedit-1734506600367-787x744.png" alt="Mobirise Website Builder">
-                </div>
-            </div>
+    <!-- Top Instrument Cluster -->
+    <header class="instrument-panel">
+      <div class="brand-plate">
+        <span class="brand-title">SKY STRIKER</span>
+        <span class="brand-sub">MK-IV INTERCEPTOR</span>
+      </div>
+      <div class="gauges-row">
+        <div class="lcd-module fps-lcd">
+          <span class="lcd-label">FPS</span>
+          <span class="lcd-value" id="fpsValue">000</span>
         </div>
-    </div>
-</section>
-
-<section data-bs-version="5.1" class="footer2 expertm5 cid-uxi68zpy2E" once="footers" id="afooter2-5">
-
-    
-
-    
-
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-12">
-                <div class="border-item">
-                </div>
-            </div>
-            <div class="col-12">
-                <div class="copyright-container w-100">
-                    <p class="mbr-text mb-0 mbr-fonts-style display-7">
-                        © Copyright 2025 Karthik.N - All Rights Reserved
-                    </p>
-                </div>
-            </div>
+        <div class="lcd-module wave-lcd">
+          <span class="lcd-label">WAVE</span>
+          <span class="lcd-value" id="waveValue">01</span>
         </div>
+        <div class="lcd-module">
+          <span class="lcd-label">SCORE</span>
+          <span class="lcd-value" id="scoreValue">0000</span>
+        </div>
+        <div class="lcd-module">
+          <span class="lcd-label">BEST</span>
+          <span class="lcd-value" id="bestValue">0000</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hull LEDs & Physical Switches -->
+    <div class="status-strip">
+      <div class="hull-group">
+        <span class="engraved-label">HULL</span>
+        <div class="led-bank" id="hullBank" aria-label="Hull Integrity">
+          <span class="led-pip" data-pip="0"></span>
+          <span class="led-pip" data-pip="1"></span>
+          <span class="led-pip" data-pip="2"></span>
+        </div>
+        <span class="powerup-badge" id="powerupBadge">TWIN CANNON</span>
+      </div>
+      <div class="mini-switches">
+        <button type="button" class="tactile-mini-btn" id="fullscreenBtn" aria-label="Toggle Fullscreen">FULL [F]</button>
+        <button type="button" class="tactile-mini-btn" id="pauseBtn" aria-label="Pause Game">PAUSE [P]</button>
+        <button type="button" class="tactile-mini-btn" id="muteBtn" aria-label="Toggle Sound">SFX ON</button>
+      </div>
     </div>
-</section>
 
+    <!-- Recessed Cockpit Sky Display -->
+    <section class="viewport-bezel">
+      <div class="sky-screen" id="skyScreen">
+        <!-- Single GPU-composited canvas: sky, clouds, tank, aircraft, projectiles and FX -->
+        <canvas class="game-canvas" id="gameCanvas" aria-label="Battlefield"></canvas>
+        <div class="wave-banner" id="waveBanner">WAVE 01</div>
+        <div class="damage-flash" id="damageFlash" aria-hidden="true"></div>
+        <div class="glass-glare" aria-hidden="true"></div>
 
-<script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/smoothscroll/smooth-scroll.js"></script>
-  <script src="assets/ytplayer/index.js"></script>
-  <script src="assets/theme/js/script.js"></script>
-  
-  
-  
+        <!-- Start / Pause / Game Over Overlay -->
+        <div class="screen-overlay" id="screenOverlay">
+          <div class="overlay-card" id="overlayCard">
+            <div class="overlay-kicker" id="overlayKicker">SYSTEMS READY</div>
+            <h1 class="overlay-title" id="overlayTitle">SKY STRIKER</h1>
+            <p class="overlay-desc" id="overlayDesc">
+              Aim your turret from the center to shoot down enemy planes flying across the sky and intercept incoming bombs. Each aircraft type flies at its own speed and altitude. Bombs fall under real gravity, so shoot them down or watch where they land. Shoot blue 2X pods for Twin Cannon.
+            </p>
+            <div class="stats-summary" id="statsSummary" style="display:none;">
+              <div class="stat-box">
+                <span class="k">FINAL SCORE</span>
+                <span class="v" id="finalScore">0000</span>
+              </div>
+              <div class="stat-box">
+                <span class="k">HIGH SCORE</span>
+                <span class="v" id="finalBest">0000</span>
+              </div>
+            </div>
+            <button type="button" class="launch-btn" id="startBtn">DEPLOY TANK</button>
+            <div class="key-hints">
+              KEYBOARD: ← → / A D TO AIM &bull; SPACE TO FIRE<br>
+              TOUCH: TAP OR HOLD THE SKY TO AIM AND FIRE &bull; DRAG TO TRACK
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Bottom Tactile Skeuomorphic Control Deck -->
+    <footer class="control-deck" aria-label="Flight Controls">
+      <div class="steering-pad">
+        <button type="button" class="tactile-key" id="btnLeft" aria-label="Aim Left">
+          <span class="arrow">◀</span>
+          <span class="cap">A / ←</span>
+        </button>
+        <button type="button" class="tactile-key" id="btnRight" aria-label="Aim Right">
+          <span class="arrow">▶</span>
+          <span class="cap">D / →</span>
+        </button>
+      </div>
+
+      <div class="speaker-grille" aria-hidden="true">
+        <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
+        <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
+        <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
+      </div>
+
+      <div class="fire-housing">
+        <button type="button" class="fire-btn" id="btnFire" aria-label="Fire Cannons">
+          <span class="fire-label">FIRE</span>
+          <span class="fire-sub">SPACE</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
